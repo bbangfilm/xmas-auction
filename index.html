@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e2a1f">
+<title>가치 경매 · 휴대폰 입찰</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<style>
+:root{--bg:#0e2a1f;--bg2:#163a2c;--bg3:#1e4838;--ink:#f7eedb;--dim:#b9cbbf;--mute:#7f9a8c;--gold:#e8c27a;--gold2:#f6dca2;--red:#d8443a;--cream:#f7eedb;--line:#2f5b49;
+ --fh:"SD Walkie","Do Hyeon","Pretendard Variable",sans-serif;--fb:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--fb);word-break:keep-all}
+body{padding:max(14px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+ background:radial-gradient(120% 60% at 50% 0%,#1d4a37 0%,var(--bg) 60%) fixed}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gold);letter-spacing:.12em;font-weight:600;margin-bottom:14px}
+.top .dot{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block;margin-right:6px;vertical-align:1px}
+.top .dot.on{background:#7fd08f;box-shadow:0 0 8px #7fd08f}
+h1{font-family:var(--fh);font-size:34px;font-weight:400;text-align:center;line-height:1.2;margin:18px 0 6px}
+.lead{text-align:center;color:var(--dim);font-size:16px;line-height:1.6;margin-bottom:22px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.code{display:flex;gap:10px;justify-content:center;margin:8px 0 18px}
+.code input{width:100%;max-width:240px;text-align:center;font-size:34px;font-weight:800;letter-spacing:.4em;padding:12px 0 12px .4em;border-radius:14px;border:2px solid var(--gold);background:var(--bg);color:var(--ink);outline:none}
+.big{display:block;width:100%;padding:17px;border-radius:14px;background:var(--gold);color:#2a1a05;font-size:19px;font-weight:800}
+.big:disabled{opacity:.35}
+.big.red{background:var(--red);color:#fff}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.names button{background:var(--cream);color:#1d2a22;border-radius:14px;padding:16px 8px;font-size:19px;font-weight:800;position:relative}
+.names button[disabled]{background:var(--bg3);color:var(--mute)}
+.names button small{display:block;font-size:12px;font-weight:600;margin-top:3px;color:var(--mute)}
+.me{display:flex;justify-content:space-between;align-items:flex-end}
+.me b{font-size:22px}
+.me .left{text-align:right}
+.me .left span{display:block;font-size:12px;color:var(--dim)}
+.me .left strong{font-size:30px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+.bar div{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+.lot{font-size:12px;letter-spacing:.25em;color:var(--gold);font-weight:700}
+.title{font-family:var(--fh);font-size:30px;line-height:1.25;margin:8px 0 14px}
+.now{background:var(--bg);border-radius:14px;padding:14px;text-align:center}
+.now span{display:block;font-size:13px;color:var(--dim)}
+.now strong{display:block;font-size:40px;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.2}
+.now em{font-style:normal;font-size:16px;font-weight:700}
+.now.mine{outline:2px solid var(--gold);background:#3b2e17}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+.quick button{background:var(--bg3);color:var(--ink);border-radius:12px;padding:13px 4px;font-size:17px;font-weight:800;border:2px solid transparent}
+.quick button small{display:block;font-size:11px;color:var(--dim);font-weight:600}
+.quick button.on{border-color:var(--gold);background:#3b2e17}
+.quick button:disabled{opacity:.3}
+.custom{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.custom input{flex:1;min-width:0;font-size:20px;font-weight:700;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none;text-align:right}
+.custom span{color:var(--dim)}
+.wait{text-align:center;padding:26px 6px;color:var(--dim);font-size:17px;line-height:1.6}
+.wait b{display:block;color:var(--ink);font-size:22px;margin-bottom:6px}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:900;font-size:26px;padding:4px 18px;border-radius:12px;transform:rotate(-5deg);margin-bottom:8px;background:rgba(0,0,0,.2)}
+.got{list-style:none;font-size:15px;line-height:1.8}
+.got li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line)}
+.got li span{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hd{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.15em;margin-bottom:8px}
+.feed{list-style:none;font-size:14px;color:var(--dim);line-height:1.8}
+.feed b{color:var(--ink)}
+.link{background:none;color:var(--mute);font-size:13px;text-decoration:underline;display:block;margin:18px auto 0}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:#1d2a22;font-weight:800;padding:12px 18px;border-radius:999px;font-size:15px;transition:all .3s;max-width:92vw;text-align:center;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:var(--red);color:#fff}
+.hide{display:none!important}
+.flash{animation:fl .6s}
+@keyframes fl{0%{transform:scale(1)}30%{transform:scale(1.06)}100%{transform:scale(1)}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="top"><span><i class="dot" id="dot"></i>CBMC 안산드림지회 · 가치 경매</span><span id="roomTag"></span></div>
+
+<section id="vJoin" class="hide">
+  <h1>가치 경매</h1>
+  <p class="lead">큰 화면에 나온<br>방 번호 4자리를 넣어 주세요</p>
+  <div class="code"><input id="codeIn" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000"></div>
+  <button class="big" id="joinBtn">들어가기</button>
+</section>
+
+<section id="vPick" class="hide">
+  <h1>내 이름을 골라 주세요</h1>
+  <p class="lead">한 번 고르면 이 휴대폰이<br>그 이름으로 입찰합니다</p>
+  <div class="names" id="names"></div>
+</section>
+
+<section id="vBid" class="hide">
+  <div class="card me">
+    <b id="myName"></b>
+    <div class="left"><span>남은 돈</span><strong id="myLeft">0</strong><span>만 원</span></div>
+  </div>
+  <div class="bar" style="margin:-8px 4px 16px"><div id="myBar" style="width:100%"></div></div>
+  <div class="card" id="lotCard"></div>
+  <div class="card hide" id="gotCard"><div class="hd">내가 산 가치</div><ul class="got" id="got"></ul></div>
+  <button class="link" id="relink">이름을 잘못 골랐어요</button>
+</section>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+const C=window.YE_ONLINE||{};
+const $=id=>document.getElementById(id);
+const won=n=>(+n||0).toLocaleString('ko-KR');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let sb=null,ch=null,room='',st=null,claimed=[],me=-1,bids=[],pend=0,busy=false,lastRound=-1,lastTopKey='';
+const TK='ye_bid_token';
+let token=localStorage.getItem(TK);
+if(!token||token.length<16){token=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));localStorage.setItem(TK,token)}
+
+function show(v){['vJoin','vPick','vBid'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
+let tT=null;function toast(m,err){const t=$('toast');t.textContent=m;t.className='on'+(err?' err':'');clearTimeout(tT);tT=setTimeout(()=>t.className='',err?3200:2000)}
+function setDot(on){$('dot').classList.toggle('on',!!on)}
+
+async function boot(){
+  if(!C.url||!C.key){show('vJoin');$('joinBtn').disabled=true;toast('아직 설정이 끝나지 않았습니다(config.js)',true);return}
+  try{await yeLoad(YE_SB_CDN)}catch(e){toast('인터넷 연결을 확인해 주세요',true);return}
+  sb=supabase.createClient(C.url,C.key,{auth:{persistSession:false}});
+  const q=new URLSearchParams(location.search).get('r');
+  if(q&&/^\d{4}$/.test(q))join(q);else show('vJoin');
+}
+$('codeIn').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);if(e.target.value.length===4)join(e.target.value)});
+$('joinBtn').onclick=()=>{const v=$('codeIn').value;if(/^\d{4}$/.test(v))join(v);else toast('숫자 4자리를 넣어 주세요',true)};
+
+async function join(code){
+  const {data,error}=await sb.from('auc_rooms').select('state,claimed').eq('code',code).maybeSingle();
+  if(error){toast('연결이 잠시 안 됩니다. 다시 눌러 주세요',true);show('vJoin');return}
+  if(!data){toast('방 '+code+'을(를) 찾을 수 없어요',true);show('vJoin');return}
+  room=code;$('roomTag').textContent='방 '+code;
+  history.replaceState(null,'','?r='+code);
+  st=data.state||{};claimed=data.claimed||[];
+  subscribe();await loadBids();
+  const saved=localStorage.getItem('ye_bid_me_'+room);
+  if(saved!==null&&claimed.includes(+saved)){
+    const ok=await claim(+saved);if(ok){me=+saved;show('vBid');render();return}
+  }
+  me=-1;show('vPick');renderNames();
+}
+function subscribe(){
+  if(ch)sb.removeChannel(ch);
+  ch=sb.channel('auc-'+room)
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'auc_rooms',filter:'code=eq.'+room},p=>{
+      const ns=p.new.state||{};const rc=(st&&st.round)!==ns.round;st=ns;claimed=p.new.claimed||[];
+      if(rc)loadBids().then(render);else render();
+      if(me<0)renderNames();
+   })
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'auc_bids',filter:'room=eq.'+room},p=>{
+      if(st&&p.new.round===st.round&&!bids.some(b=>b.id===p.new.id)){bids.push(p.new);render()}
+   })
+   .subscribe(s=>setDot(s==='SUBSCRIBED'));
+}
+async function loadBids(){
+  if(!st){bids=[];return}
+  const {data}=await sb.from('auc_bids').select('id,bidder,amount,round,created_at').eq('room',room).eq('round',st.round||0).order('amount',{ascending:true});
+  bids=data||[];
+}
+async function refresh(){
+  if(!room)return;
+  const {data}=await sb.from('auc_rooms').select('state,claimed').eq('code',room).maybeSingle();
+  if(data){st=data.state||{};claimed=data.claimed||[];await loadBids();if(me>=0)render();else renderNames()}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+setInterval(()=>{if(!document.hidden)refresh()},8000);
+
+async function claim(i){
+  const {data,error}=await sb.rpc('auc_claim',{p_room:room,p_bidder:i,p_token:token});
+  return !error&&data===true;
+}
+function renderNames(){
+  const ns=(st&&st.names)||[];
+  $('names').innerHTML=ns.length?ns.map((n,i)=>{const t=claimed.includes(i);
+    return `<button data-i="${i}" ${t?'disabled':''}>${esc(n)}${t?'<small>연결됨</small>':''}</button>`}).join('')
+    :'<p class="wait" style="grid-column:1/3"><b>잠시만요</b>진행자가 참가자 이름을 넣는 중입니다</p>';
+  $('names').querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{
+    const i=+b.dataset.i;if(!confirm(`${ns[i]} 님이 맞나요?`))return;
+    if(await claim(i)){me=i;localStorage.setItem('ye_bid_me_'+room,i);show('vBid');render();toast(`${ns[i]} 님, 반갑습니다!`)}
+    else{toast('이미 다른 휴대폰에서 고른 이름입니다. 진행자에게 말씀해 주세요',true);refresh()}
+  });
+}
+$('relink').onclick=()=>{if(!confirm('이름을 다시 고를까요? 지금 이름의 연결은 진행자가 풀어 줘야 다른 휴대폰에서 고를 수 있습니다.'))return;
+  localStorage.removeItem('ye_bid_me_'+room);me=-1;show('vPick');renderNames()};
+
+function top(){
+  let b=null;for(const x of bids)if(!b||x.amount>b.amount)b=x;
+  const fl=+(st&&st.floor)||0,fw=st&&st.floorWho!=null?st.floorWho:-1;
+  if(b&&b.amount>=fl)return{amount:b.amount,who:b.bidder};
+  return{amount:fl,who:fl>0?fw:-1};
+}
+function render(){
+  if(me<0||!st)return;
+  const typing=document.activeElement&&document.activeElement.id==='amt';
+  _render();
+  if(typing){const a=$('amt');if(a){a.focus();const n=a.value.length;try{a.setSelectionRange(n,n)}catch(e){}}}
+}
+function _render(){
+  const ns=st.names||[],step=+st.step||10,budget=+st.budget||1000;
+  const left=st.left&&st.left[me]!=null?+st.left[me]:budget;
+  $('myName').textContent=(ns[me]||'')+' 님';
+  $('myLeft').textContent=won(left);
+  $('myBar').style.width=Math.max(0,left/budget*100)+'%';
+  const got=(st.got&&st.got[me])||[];
+  $('gotCard').classList.toggle('hide',!got.length);
+  $('got').innerHTML=got.map(g=>`<li>${esc(g.t)}<span>${won(g.p)}만 원</span></li>`).join('');
+  const L=$('lotCard');
+  if(st.phase!=='auction'){
+    L.innerHTML=st.phase==='after'
+      ?`<div class="wait"><b>경매가 끝났습니다</b>큰 화면을 봐 주세요.<br>함께 나눌 시간입니다.</div>`
+      :`<div class="wait"><b>곧 시작합니다</b>큰 화면에서 오늘 나올 가치들을 보며<br>꼭 사고 싶은 세 가지를 골라 두세요.</div>`;
+    pend=0;return;
+  }
+  const t=top(),mine=t.who===me&&t.amount>0;
+  const key=st.round+':'+t.amount+':'+t.who;
+  const head=`<div class="lot">LOT ${String((+st.lot||0)+1).padStart(2,'0')} / ${st.total||'?'}</div><div class="title">${esc(st.title||'')}</div>`;
+  if(st.result){
+    const r=st.result;
+    L.innerHTML=head+`<div class="wait">${r.pass?'<div class="stamp">유찰</div><br>아무도 사지 않았습니다':
+      `<div class="stamp">낙찰</div><br><b>${esc(ns[r.w]||'')} · ${won(r.p)}만 원</b>${r.w===me?'축하합니다! 내 가치가 되었습니다.':''}`}<br><br>다음 가치를 기다리는 중…</div>`;
+    pend=0;lastRound=st.round;return;
+  }
+  if(!st.open){L.innerHTML=head+`<div class="wait">잠시 멈췄습니다</div>`;return}
+  if(st.round!==lastRound){pend=0;lastRound=st.round}
+  const opts=[1,5,10].map(k=>t.amount+step*k);
+  if(pend&&pend<=t.amount)pend=0;
+  L.innerHTML=head+`
+    <div class="now ${mine?'mine':''}" id="now"><span>${t.amount?'지금 최고가':'아직 아무도 부르지 않았습니다'}</span>
+      <strong>${won(t.amount)}<em> 만 원</em></strong><em>${t.amount?(mine?'지금 최고는 나!':t.who>=0?esc(ns[t.who]||''):'시작가'):'&nbsp;'}</em></div>
+    <div class="quick">${opts.map(v=>`<button data-v="${v}" ${v>left?'disabled':''} class="${pend===v?'on':''}"><small>+${won(v-t.amount)}</small>${won(v)}</button>`).join('')}</div>
+    <div class="custom"><input id="amt" inputmode="numeric" pattern="[0-9]*" placeholder="직접 넣기" value="${pend&&!opts.includes(pend)?pend:''}"><span>만 원</span></div>
+    <button class="big red" id="go" ${pend?'':'disabled'}>${pend?won(pend)+'만 원 입찰하기':'금액을 골라 주세요'}</button>
+    ${left<=t.amount?'<p class="wait" style="padding:12px 0 0;font-size:14px">남은 돈으로는 더 부를 수 없습니다</p>':''}`;
+  if(key!==lastTopKey){lastTopKey=key;const n=$('now');n&&n.classList.add('flash')}
+  L.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{pend=+b.dataset.v;render()});
+  const a=$('amt');
+  a.oninput=()=>{a.value=a.value.replace(/\D/g,'');const v=+a.value||0;pend=v;
+    const g=$('go');g.disabled=!v;g.textContent=v?won(v)+'만 원 입찰하기':'금액을 골라 주세요';
+    L.querySelectorAll('.quick button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v))};
+  $('go').onclick=()=>bid(pend);
+}
+async function bid(v){
+  if(busy||!v)return;const step=+st.step||10,t=top(),left=st.left&&st.left[me]!=null?+st.left[me]:+st.budget;
+  if(v%step){toast(`${step}만 원 단위로 불러 주세요`,true);return}
+  if(v<=t.amount){toast(`지금 최고가(${won(t.amount)}만 원)보다 높게 불러 주세요`,true);return}
+  if(v>left){toast(`남은 돈(${won(left)}만 원)보다 많아요`,true);return}
+  busy=true;$('go').disabled=true;
+  const {data,error}=await sb.rpc('auc_bid',{p_room:room,p_bidder:me,p_token:token,p_amount:v});
+  busy=false;
+  if(error||!data){toast('전송이 안 됐어요. 다시 눌러 주세요',true);render();return}
+  if(data.ok){pend=0;toast(`${won(v)}만 원 입찰!`);await loadBids();render();return}
+  const m={low:`그사이 더 높은 값(${won(data.top)}만 원)이 들어왔어요`,over:`남은 돈(${won(data.left)}만 원)보다 많아요`,
+    closed:'지금은 입찰할 수 없어요',step:`${won(data.step)}만 원 단위로 불러 주세요`,who:'이름 연결이 풀렸어요. 다시 골라 주세요',room:'방을 찾을 수 없어요'};
+  toast(m[data.why]||'입찰이 안 됐어요',true);
+  if(data.why==='who'){localStorage.removeItem('ye_bid_me_'+room);me=-1;show('vPick');renderNames();return}
+  await refresh();
+}
+boot();
+})();
+</script>
+</body>
+</html>

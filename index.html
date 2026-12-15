@@ -227,7 +227,7 @@ function _render(){
   const opts=[1,5,10].map(k=>t.amount+step*k);
   if(pend&&pend<=t.amount)pend=0;
   L.innerHTML=head+`
-    <div class="now ${mine?'mine':''}" id="now"><span>${t.amount?'지금 최고가':'아직 아무도 부르지 않았습니다'}</span>
+    <div class="now ${mine?'mine':''}" id="now"><span>${t.amount?'지금 최고가':'아직 입찰한 사람이 없습니다'}</span>
       <strong>${won(t.amount)}<em> 만 원</em></strong><em>${t.amount?(mine?'지금 최고는 나!':t.who>=0?esc(ns[t.who]||''):'시작가'):'&nbsp;'}</em></div>
     <div class="quick">${opts.map(v=>`<button data-v="${v}" ${v>left?'disabled':''} class="${pend===v?'on':''}"><small>+${won(v-t.amount)}</small>${won(v)}</button>`).join('')}</div>
     <div class="custom"><input id="amt" inputmode="numeric" pattern="[0-9]*" placeholder="직접 넣기" value="${pend&&!opts.includes(pend)?pend:''}"><span>만 원</span></div>

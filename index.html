@@ -74,7 +74,7 @@ h1{font-family:var(--fh);font-size:34px;font-weight:400;text-align:center;line-h
 <script src="config.js"></script>
 </head>
 <body>
-<div class="top"><span><i class="dot" id="dot"></i>CBMC 안산드림지회 · 가치 경매</span><span id="roomTag"></span></div>
+<div class="top"><span><i class="dot" id="dot"></i><span id="org">가치 경매</span></span><span id="roomTag"></span></div>
 
 <section id="vJoin" class="hide">
   <h1>가치 경매</h1>
@@ -172,6 +172,7 @@ async function claim(i){
   return !error&&data===true;
 }
 function renderNames(){
+  $('org').textContent=(st&&st.org?st.org+' · ':'')+'가치 경매';
   const ns=(st&&st.names)||[];
   $('names').innerHTML=ns.length?ns.map((n,i)=>{const t=claimed.includes(i);
     return `<button data-i="${i}" ${t?'disabled':''}>${esc(n)}${t?'<small>연결됨</small>':''}</button>`}).join('')
@@ -198,6 +199,7 @@ function render(){
   if(typing){const a=$('amt');if(a){a.focus();const n=a.value.length;try{a.setSelectionRange(n,n)}catch(e){}}}
 }
 function _render(){
+  $('org').textContent=(st&&st.org?st.org+' · ':'')+'가치 경매';
   const ns=st.names||[],step=+st.step||10,budget=+st.budget||1000;
   const left=st.left&&st.left[me]!=null?+st.left[me]:budget;
   $('myName').textContent=(ns[me]||'')+' 님';

@@ -7,73 +7,83 @@
 <meta name="theme-color" content="#0e2a1f">
 <title>가치 경매 · 휴대폰 입찰</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <style>
-:root{--bg:#0e2a1f;--bg2:#163a2c;--bg3:#1e4838;--ink:#f7eedb;--dim:#b9cbbf;--mute:#7f9a8c;--gold:#e8c27a;--gold2:#f6dca2;--red:#d8443a;--cream:#f7eedb;--line:#2f5b49;
- --fh:"SD Walkie","Do Hyeon","Pretendard Variable",sans-serif;--fb:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+/* 큰 화면과 같은 뜨개 디자인. 색(--g 바탕, --t 글자, --h 강조 …)은 지금 경매 중인 가치에 맞춰 바뀐다 */
+:root{--g:#0c5a4c;--s:#083f36;--t:#fffaf0;--d:#bfe6d6;--h:#ffd15c;--wool:#f6f0e2;--ink:#23140f;--red:#d92f12;
+ --fh:"Black Han Sans","Pretendard Variable",sans-serif;--fb:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--fb);word-break:keep-all}
-body{padding:max(14px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
- background:radial-gradient(120% 60% at 50% 0%,#1d4a37 0%,var(--bg) 60%) fixed}
-button,input{font:inherit}
+html{min-height:100%;background:var(--g)}
+body{min-height:100vh;min-height:100dvh;color:var(--t);font-family:var(--fb);word-break:keep-all;padding:0 18px calc(26px + env(safe-area-inset-bottom));background:var(--g)}
+button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--gold);letter-spacing:.12em;font-weight:600;margin-bottom:14px}
-.top .dot{width:8px;height:8px;border-radius:50%;background:var(--mute);display:inline-block;margin-right:6px;vertical-align:1px}
-.top .dot.on{background:#7fd08f;box-shadow:0 0 8px #7fd08f}
-h1{font-family:var(--fh);font-size:34px;font-weight:400;text-align:center;line-height:1.2;margin:18px 0 6px}
-.lead{text-align:center;color:var(--dim);font-size:16px;line-height:1.6;margin-bottom:22px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-.code{display:flex;gap:10px;justify-content:center;margin:8px 0 18px}
-.code input{width:100%;max-width:240px;text-align:center;font-size:34px;font-weight:800;letter-spacing:.4em;padding:12px 0 12px .4em;border-radius:14px;border:2px solid var(--gold);background:var(--bg);color:var(--ink);outline:none}
-.big{display:block;width:100%;padding:17px;border-radius:14px;background:var(--gold);color:#2a1a05;font-size:19px;font-weight:800}
-.big:disabled{opacity:.35}
-.big.red{background:var(--red);color:#fff}
-.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.names button{background:var(--cream);color:#1d2a22;border-radius:14px;padding:16px 8px;font-size:19px;font-weight:800;position:relative}
-.names button[disabled]{background:var(--bg3);color:var(--mute)}
-.names button small{display:block;font-size:12px;font-weight:600;margin-top:3px;color:var(--mute)}
-.me{display:flex;justify-content:space-between;align-items:flex-end}
-.me b{font-size:22px}
-.me .left{text-align:right}
-.me .left span{display:block;font-size:12px;color:var(--dim)}
-.me .left strong{font-size:30px;color:var(--gold2);font-variant-numeric:tabular-nums}
-.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
-.bar div{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
-.lot{font-size:12px;letter-spacing:.25em;color:var(--gold);font-weight:700}
-.title{font-family:var(--fh);font-size:30px;line-height:1.25;margin:8px 0 14px}
-.now{background:var(--bg);border-radius:14px;padding:14px;text-align:center}
-.now span{display:block;font-size:13px;color:var(--dim)}
-.now strong{display:block;font-size:40px;color:var(--gold2);font-variant-numeric:tabular-nums;line-height:1.2}
-.now em{font-style:normal;font-size:16px;font-weight:700}
-.now.mine{outline:2px solid var(--gold);background:#3b2e17}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
-.quick button{background:var(--bg3);color:var(--ink);border-radius:12px;padding:13px 4px;font-size:17px;font-weight:800;border:2px solid transparent}
-.quick button small{display:block;font-size:11px;color:var(--dim);font-weight:600}
-.quick button.on{border-color:var(--gold);background:#3b2e17}
-.quick button:disabled{opacity:.3}
-.custom{display:flex;gap:8px;align-items:center;margin-bottom:12px}
-.custom input{flex:1;min-width:0;font-size:20px;font-weight:700;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:none;text-align:right}
-.custom span{color:var(--dim)}
-.wait{text-align:center;padding:26px 6px;color:var(--dim);font-size:17px;line-height:1.6}
-.wait b{display:block;color:var(--ink);font-size:22px;margin-bottom:6px}
-.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:900;font-size:26px;padding:4px 18px;border-radius:12px;transform:rotate(-5deg);margin-bottom:8px;background:rgba(0,0,0,.2)}
-.got{list-style:none;font-size:15px;line-height:1.8}
-.got li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line)}
-.got li span{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
-.hd{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.15em;margin-bottom:8px}
-.feed{list-style:none;font-size:14px;color:var(--dim);line-height:1.8}
-.feed b{color:var(--ink)}
-.link{background:none;color:var(--mute);font-size:13px;text-decoration:underline;display:block;margin:18px auto 0}
-#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--cream);color:#1d2a22;font-weight:800;padding:12px 18px;border-radius:999px;font-size:15px;transition:all .3s;max-width:92vw;text-align:center;z-index:9;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+:focus-visible{outline:3px solid var(--h);outline-offset:3px}
+#band{display:block;width:calc(100% + 36px);margin:0 -18px}
+h1,.title,.now strong,.me b,.me strong,.stamp,.big,.names b,.wait b{font-family:var(--fh);font-weight:400;word-spacing:-.1em}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;color:var(--d);padding:12px 0 14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#99a;display:inline-block;margin-right:7px;vertical-align:1px}
+.dot.on{background:#8df0a6}
+h1{font-size:42px;line-height:1.1;margin:10px 0 8px}
+.lead{color:var(--d);font-size:17px;font-weight:600;line-height:1.55;margin-bottom:22px}
+.code input{width:100%;text-align:center;font-size:44px;font-weight:800;letter-spacing:.35em;padding:14px 0 14px .35em;border-radius:10px;border:0;background:var(--wool);color:var(--ink);outline:2px dashed #c9a58e;outline-offset:-8px;margin-bottom:14px}
+.code input:focus{outline-color:var(--red)}
+.big{display:block;width:100%;min-height:64px;padding:14px;border-radius:10px;background:var(--wool);color:var(--red);font-size:25px;outline:2px dashed var(--red);outline-offset:-7px}
+.big:disabled{background:rgba(0,0,0,.24);color:var(--d);outline-color:transparent;font-size:20px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:18px 10px}
+.names button{background:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.names button b{font-size:28px;line-height:1.1}
+.names button[disabled]{opacity:.42}
+.names small{font-size:14px;font-weight:700}
+.kn{display:block;line-height:0;flex:none}
+.kn canvas{filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px}
+.me b{font-size:27px;flex:1}
+.me .left{margin-left:auto;white-space:nowrap;text-align:right;font-size:14px;font-weight:600;color:var(--d);line-height:1.15}
+.me .left strong{font-size:33px;color:var(--h);font-variant-numeric:tabular-nums;margin:0 2px 0 6px;vertical-align:-3px}
+#myBar{display:block;height:24px;margin-bottom:16px}
+.lotrow{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.lot{font-size:15px;font-weight:700;color:var(--d)}
+.title{font-size:29px;line-height:1.18;margin-top:4px;text-wrap:balance}
+.now{padding:2px 0 14px}
+.now span,.now em{display:block;font-style:normal;font-size:17px;font-weight:700;color:var(--d);min-height:24px}
+.now strong{display:block;width:max-content;max-width:100%;font-size:68px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.now strong small{font-size:27px;letter-spacing:0;word-spacing:0;margin-left:4px}
+.now.mine em{color:var(--h)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:10px}
+.quick button{background:rgba(0,0,0,.26);border-radius:10px;min-height:66px;padding:8px 4px;font-size:23px;font-weight:800;font-variant-numeric:tabular-nums}
+.quick small{display:block;font-size:14px;color:var(--d);font-weight:700}
+.quick button.on{background:var(--wool);color:var(--ink)}
+.quick button.on small{color:#c22508}
+.quick button:disabled{opacity:.35}
+.custom{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-weight:700}
+.custom input{flex:1;min-width:0;font-size:21px;font-weight:700;padding:13px 14px;border-radius:10px;border:2px solid var(--d);background:rgba(0,0,0,.2);outline:none;text-align:right}
+.custom input::placeholder{color:var(--d);opacity:1}
+.custom input:focus{border-color:var(--h)}
+.wait{padding:14px 0 10px;color:var(--d);font-size:18px;font-weight:600;line-height:1.55}
+.wait b{display:block;color:var(--t);font-size:32px;line-height:1.2;margin-bottom:8px}
+.wait .kn{margin-bottom:16px}
+.stamp{display:inline-block;background:var(--red);color:var(--wool);font-size:44px;line-height:1;padding:16px 30px;border-radius:8px;outline:3px dashed var(--wool);outline-offset:-9px;transform:rotate(-4deg);margin:6px 0 18px;box-shadow:0 8px 16px rgba(0,0,0,.35)}
+.stamp.no{background:#d8d2c4;color:#4c4238;outline-color:#8d8274}
+.got{list-style:none;font-size:17px;font-weight:700;line-height:1.35;background:var(--wool);color:var(--ink);border-radius:8px;padding:14px 18px;outline:2px dashed #c9a58e;outline-offset:-6px}
+.got li{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.got li span{color:#c22508;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hd{font-size:16px;font-weight:700;color:var(--d);margin:22px 0 9px}
+.link{background:none;color:var(--d);font-size:15px;font-weight:600;text-decoration:underline;display:block;margin:16px auto 0;min-height:44px;padding:0 14px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;background:var(--wool);color:var(--ink);font-weight:800;padding:14px 20px;border-radius:10px;font-size:16px;transition:all .3s;width:max-content;max-width:92vw;text-align:center;z-index:9;pointer-events:none;box-shadow:0 6px 24px rgba(0,0,0,.4)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #toast.err{background:var(--red);color:#fff}
 .hide{display:none!important}
-.flash{animation:fl .6s}
-@keyframes fl{0%{transform:scale(1)}30%{transform:scale(1.06)}100%{transform:scale(1)}}
+.flash strong{animation:fl .42s steps(5);transform-origin:0 60%}
+@keyframes fl{0%{transform:scale(1)}30%{transform:scale(1.1)}100%{transform:scale(1)}}
+@media (max-height:700px){.now strong{font-size:54px}.now{padding-bottom:8px}.lotrow{margin-bottom:8px}.quick button{min-height:58px}#myBar{margin-bottom:8px}.top{padding:8px 0}}
+@media (prefers-reduced-motion:reduce){.flash strong{animation:none}}
 </style>
 <script src="config.js"></script>
+<script src="knit.js"></script>
+<script src="charts.js"></script>
 </head>
 <body>
+<canvas id="band"></canvas>
 <div class="top"><span><i class="dot" id="dot"></i><span id="org">가치 경매</span></span><span id="roomTag"></span></div>
 
 <section id="vJoin" class="hide">
@@ -90,13 +100,10 @@ h1{font-family:var(--fh);font-size:34px;font-weight:400;text-align:center;line-h
 </section>
 
 <section id="vBid" class="hide">
-  <div class="card me">
-    <b id="myName"></b>
-    <div class="left"><span>남은 돈</span><strong id="myLeft">0</strong><span>만 원</span></div>
-  </div>
-  <div class="bar" style="margin:-8px 4px 16px"><div id="myBar" style="width:100%"></div></div>
-  <div class="card" id="lotCard"></div>
-  <div class="card hide" id="gotCard"><div class="hd">내가 산 가치</div><ul class="got" id="got"></ul></div>
+  <div class="me"><i class="kn" id="mySw"></i><b id="myName"></b><div class="left">남은 돈<strong id="myLeft">0</strong>만 원</div></div>
+  <i id="myBar"></i>
+  <div id="lotCard"></div>
+  <div class="hide" id="gotCard"><div class="hd">내가 산 가치</div><ul class="got" id="got"></ul></div>
   <button class="link" id="relink">이름을 잘못 골랐어요</button>
 </section>
 
@@ -113,7 +120,33 @@ const TK='ye_bid_token';
 let token=localStorage.getItem(TK);
 if(!token||token.length<16){token=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));localStorage.setItem(TK,token)}
 
-function show(v){['vJoin','vPick','vBid'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
+// ── 뜨개 그림 ──
+const DP=Math.min(devicePixelRatio||1,3),KN=window.Knit||{};let palNow='',palLast=['green','n1'];   // 그림 파일을 못 받아도 입찰은 그대로 된다
+function kn(name,px){try{return knDraw(name,px)}catch(e){return null}}
+function knDraw(name,px){const rows=KN.CHARTS&&KN.CHARTS[name];if(!rows)return null;const w=Math.max(2,Math.round(px*DP/rows[0].length)),src=Knit.chartCanvas(rows,w,{key:name}),c=Knit.cv(src.width,src.height);
+  c.getContext('2d').drawImage(src,0,0);c.style.width=px+'px';c.style.height=px*src.height/src.width+'px';return c}
+function fill(root){root.querySelectorAll('i.kn[data-k]').forEach(e=>{if(!e.firstChild){const c=kn(e.dataset.k,+e.dataset.w);c&&e.append(c)}})}
+// 바탕 편물(이어 붙는 무늬)과 위쪽 띠. 배색이 바뀔 때만 다시 뜬다
+function dye(name,bn){palLast=[name,bn];try{dyeDraw(name,bn)}catch(e){}}
+function dyeDraw(name,bn){
+  const key=name+bn+innerWidth;if(key===palNow)return;palNow=key;const p=Knit.PAL[name],R=document.documentElement.style;
+  for(const k of['g','s','t','d','h'])R.setProperty('--'+k,p[k]);
+  document.querySelector('meta[name=theme-color]').content=p.a;
+  const w=Math.round(8*DP),h=Math.round(w*Knit.RATIO),n=24,m=26,big=Knit.cv(n*w,(m+6)*h),t=Knit.cv(n*w,m*h);
+  Knit.fabric(big.getContext('2d'),{w,h,cols:n,rows:m+6,get:()=>p.g}).paint();t.getContext('2d').drawImage(big,0,-3*h);
+  document.body.style.background=`var(--g) url(${t.toDataURL()}) 0 0/${n*w/DP}px ${m*h/DP}px`;
+  const rows=Knit.CHARTS[bn],c=$('band'),bw=Math.round(13*DP),bh=Math.round(bw*Knit.RATIO),cd=Math.round(bw*.7),W=Math.round(innerWidth*DP),x=c.getContext('2d'),q={a:p.a,b:p.b,c:p.c};
+  c.width=W;c.height=rows.length*bh+cd;x.fillStyle=p.a;x.fillRect(0,0,W,rows.length*bh);
+  Knit.fabric(x,{w:bw,h:bh,cols:Math.ceil(W/bw),rows:rows.length,get:(i,r)=>q[rows[r][i%rows[r].length]]}).paint();
+  Knit.cord(x,0,rows.length*bh-cd*.3,W,cd,p.k);
+}
+function scarf(e,i,f){try{scarfDraw(e,i,f)}catch(e2){}}
+function scarfDraw(e,i,f){const W=Math.round((innerWidth-36)*DP),H=24*DP,h=Math.floor(H/5),w=Math.round(h/Knit.RATIO),cols=Math.floor(W/w),n=Math.round(cols*f),c=Knit.cv(W,H),x=c.getContext('2d'),a=KN.WOOL[i%10][0];
+  if(n<cols){x.strokeStyle=a;x.lineWidth=w*.32;x.lineCap='round';x.beginPath();x.moveTo(n*w,H*.55);const m=Math.min(W-w,n*w+w*6);for(let q=0;q<=20;q++)x.lineTo(n*w+(m-n*w)*q/20,H*.55+Math.sin(q*.45+i)*H*.16*q/20);x.stroke()}
+  Knit.fabric(x,{y:Math.round(h*.5),w,h,cols,rows:4,get:Knit.scarfGet(i,n)}).paint();c.style.width='100%';c.style.height='24px';c.style.display='block';e.replaceChildren(c)}
+let lastW=innerWidth;       // 화면 폭이 바뀔 때(가로로 돌릴 때)만 다시 뜬다. 키보드가 올라올 때는 건드리지 않는다
+addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;dye(...palLast);if(me>=0&&st)render()});
+function show(v){if(v==='vJoin')dye('green','n1');if(v==='vPick')dye('pink','n2');['vJoin','vPick','vBid'].forEach(x=>$(x).classList.toggle('hide',x!==v))}
 let tT=null;function toast(m,err){const t=$('toast');t.textContent=m;t.className='on'+(err?' err':'');clearTimeout(tT);tT=setTimeout(()=>t.className='',err?3200:2000)}
 function setDot(on){$('dot').classList.toggle('on',!!on)}
 
@@ -172,11 +205,12 @@ async function claim(i){
   return !error&&data===true;
 }
 function renderNames(){
-  $('org').textContent=(st&&st.org?st.org+' · ':'')+'가치 경매';
+  $('org').textContent=(st&&st.org?st.org+' ':'')+'가치 경매';
   const ns=(st&&st.names)||[];
   $('names').innerHTML=ns.length?ns.map((n,i)=>{const t=claimed.includes(i);
-    return `<button data-i="${i}" ${t?'disabled':''}>${esc(n)}${t?'<small>연결됨</small>':''}</button>`}).join('')
+    return `<button data-i="${i}" ${t?'disabled':''}><i class="kn" data-k="s${i%10}" data-w="118"></i><b>${esc(n)}</b>${t?'<small>연결됨</small>':''}</button>`}).join('')
     :'<p class="wait" style="grid-column:1/3"><b>잠시만요</b>진행자가 참가자 이름을 넣는 중입니다</p>';
+  fill($('names'));
   $('names').querySelectorAll('button[data-i]').forEach(b=>b.onclick=async()=>{
     const i=+b.dataset.i;if(!confirm(`${ns[i]} 님이 맞나요?`))return;
     if(await claim(i)){me=i;localStorage.setItem('ye_bid_me_'+room,i);show('vBid');render();toast(`${ns[i]} 님, 반갑습니다!`)}
@@ -199,42 +233,45 @@ function render(){
   if(typing){const a=$('amt');if(a){a.focus();const n=a.value.length;try{a.setSelectionRange(n,n)}catch(e){}}}
 }
 function _render(){
-  $('org').textContent=(st&&st.org?st.org+' · ':'')+'가치 경매';
+  $('org').textContent=(st&&st.org?st.org+' ':'')+'가치 경매';
   const ns=st.names||[],step=+st.step||10,budget=+st.budget||1000;
   const left=st.left&&st.left[me]!=null?+st.left[me]:budget;
-  $('myName').textContent=(ns[me]||'')+' 님';
+  $('myName').textContent=ns[me]||'';
+  if($('mySw').dataset.m!==String(me)){$('mySw').dataset.m=me;const c=kn('s'+me%10,58);c&&$('mySw').replaceChildren(c)}
+  dye(st.phase==='auction'?(KN.LOTS||['green'])[(+st.lot||0)%(KN.LOTS||[1]).length]:st.phase==='after'?'violet':'teal',st.phase==='auction'?'n5':'n4');
   $('myLeft').textContent=won(left);
-  $('myBar').style.width=Math.max(0,left/budget*100)+'%';
+  const sk=me+':'+left+':'+budget+':'+innerWidth;if($('myBar').dataset.k!==sk){$('myBar').dataset.k=sk;scarf($('myBar'),me,Math.max(0,left/budget))}
   const got=(st.got&&st.got[me])||[];
   $('gotCard').classList.toggle('hide',!got.length);
   $('got').innerHTML=got.map(g=>`<li>${esc(g.t)}<span>${won(g.p)}만 원</span></li>`).join('');
   const L=$('lotCard');
   if(st.phase!=='auction'){
     L.innerHTML=st.phase==='after'
-      ?`<div class="wait"><b>경매가 끝났습니다</b>큰 화면을 봐 주세요.<br>함께 나눌 시간입니다.</div>`
-      :`<div class="wait"><b>곧 시작합니다</b>큰 화면에서 오늘 나올 가치들을 보며<br>꼭 사고 싶은 세 가지를 골라 두세요.</div>`;
-    pend=0;return;
+      ?`<div class="wait"><i class="kn" data-k="chest" data-w="190"></i><b>경매가 끝났습니다</b>큰 화면을 봐 주세요.<br>함께 나눌 시간입니다.</div>`
+      :`<div class="wait"><i class="kn" data-k="sheep_a" data-w="190"></i><b>곧 시작합니다</b>큰 화면에서 오늘 나올 가치들을 보며<br>꼭 사고 싶은 세 가지를 골라 두세요.</div>`;
+    fill(L);pend=0;return;
   }
   const t=top(),mine=t.who===me&&t.amount>0;
   const key=st.round+':'+t.amount+':'+t.who;
-  const head=`<div class="lot">LOT ${String((+st.lot||0)+1).padStart(2,'0')} / ${st.total||'?'}</div><div class="title">${esc(st.title||'')}</div>`;
+  const head=`<div class="lotrow"><i class="kn" data-k="${KN.motif?KN.motif(st.title||'',+st.lot||0):''}" data-w="92"></i><div><div class="lot">${(+st.lot||0)+1}번째 가치 (모두 ${st.total||'?'}개)</div><div class="title">${esc(st.title||'')}</div></div></div>`;
   if(st.result){
     const r=st.result;
-    L.innerHTML=head+`<div class="wait">${r.pass?'<div class="stamp">유찰</div><br>아무도 사지 않았습니다':
-      `<div class="stamp">낙찰</div><br><b>${esc(ns[r.w]||'')} · ${won(r.p)}만 원</b>${r.w===me?'축하합니다! 내 가치가 되었습니다.':''}`}<br><br>다음 가치를 기다리는 중…</div>`;
-    pend=0;lastRound=st.round;return;
+    L.innerHTML=head+`<div class="wait">${r.pass?'<div class="stamp no">유찰</div><br>아무도 사지 않았습니다':
+      `<div class="stamp">낙찰</div><br><b>${esc(ns[r.w]||'')} ${won(r.p)}만 원</b>${r.w===me?'축하합니다! 내 가치가 되었습니다.':''}`}<br>다음 가치를 기다리는 중…</div>`;
+    fill(L);pend=0;lastRound=st.round;return;
   }
-  if(!st.open){L.innerHTML=head+`<div class="wait">잠시 멈췄습니다</div>`;return}
+  if(!st.open){L.innerHTML=head+`<div class="wait">잠시 멈췄습니다</div>`;fill(L);return}
   if(st.round!==lastRound){pend=0;lastRound=st.round}
   const opts=[1,5,10].map(k=>t.amount+step*k);
   if(pend&&pend<=t.amount)pend=0;
   L.innerHTML=head+`
     <div class="now ${mine?'mine':''}" id="now"><span>${t.amount?'지금 최고가':'아직 입찰한 사람이 없습니다'}</span>
-      <strong>${won(t.amount)}<em> 만 원</em></strong><em>${t.amount?(mine?'지금 최고는 나!':t.who>=0?esc(ns[t.who]||''):'시작가'):'&nbsp;'}</em></div>
+      <strong>${won(t.amount)}<small>만 원</small></strong><em>${t.amount?(mine?'지금 최고는 나!':t.who>=0?esc(ns[t.who]||''):'시작가'):'&nbsp;'}</em></div>
     <div class="quick">${opts.map(v=>`<button data-v="${v}" ${v>left?'disabled':''} class="${pend===v?'on':''}"><small>+${won(v-t.amount)}</small>${won(v)}</button>`).join('')}</div>
     <div class="custom"><input id="amt" inputmode="numeric" pattern="[0-9]*" placeholder="직접 넣기" value="${pend&&!opts.includes(pend)?pend:''}"><span>만 원</span></div>
     <button class="big red" id="go" ${pend?'':'disabled'}>${pend?won(pend)+'만 원 입찰하기':'금액을 골라 주세요'}</button>
-    ${left<=t.amount?'<p class="wait" style="padding:12px 0 0;font-size:14px">남은 돈으로는 더 부를 수 없습니다</p>':''}`;
+    ${left<=t.amount?'<p class="wait" style="padding:12px 0 0;font-size:16px">남은 돈으로는 더 부를 수 없습니다</p>':''}`;
+  fill(L);
   if(key!==lastTopKey){lastTopKey=key;const n=$('now');n&&n.classList.add('flash')}
   L.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{pend=+b.dataset.v;render()});
   const a=$('amt');

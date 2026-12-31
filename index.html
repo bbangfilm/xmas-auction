@@ -248,7 +248,7 @@ function _render(){
   if(st.phase!=='auction'){
     L.innerHTML=st.phase==='after'
       ?`<div class="wait"><i class="kn" data-k="chest" data-w="190"></i><b>경매가 끝났습니다</b>큰 화면을 봐 주세요.<br>함께 나눌 시간입니다.</div>`
-      :`<div class="wait"><i class="kn" data-k="sheep_a" data-w="190"></i><b>곧 시작합니다</b>큰 화면에서 오늘 나올 가치들을 보며<br>꼭 사고 싶은 세 가지를 골라 두세요.</div>`;
+      :`<div class="wait"><i class="kn" data-k="sheep_a" data-w="190"></i><b>곧 시작합니다</b>큰 화면에서 오늘 나올 가치들을 보며<br>사고 싶은 것들을 골라 두세요.</div>`;
     fill(L);pend=0;return;
   }
   const t=top(),mine=t.who===me&&t.amount>0;
